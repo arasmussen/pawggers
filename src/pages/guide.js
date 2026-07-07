@@ -296,12 +296,12 @@ module.exports = function (request, response, server) {
         <div class="command-desc">Add task(s) with !task [name]. Separate several with commas or semicolons (e.g. !task email; slides). !task alone shows your focused task with its elapsed&nbsp;time.</div>
       </div>
       <div class="command-block">
-        <div class="command-line"><span class="cmd">!backlog</span> <span class="aliases">(!list, !queue, !bl, !b, !l, !q)</span></div>
-        <div class="command-desc">List your incomplete tasks. Your focused task is marked with&nbsp;👉</div>
-      </div>
-      <div class="command-block">
         <div class="command-line"><span class="cmd">!focus</span> <span class="aliases">(!f)</span></div>
         <div class="command-desc">Switch which task you're working on (e.g. !focus&nbsp;2).</div>
+      </div>
+      <div class="command-block">
+        <div class="command-line"><span class="cmd">!backlog</span> <span class="aliases">(!list, !queue, !q, !b, !l, !bl)</span></div>
+        <div class="command-desc">List your incomplete tasks. Your focused task is marked with&nbsp;👉</div>
       </div>
       <div class="command-block">
         <div class="command-line"><span class="cmd">!next</span></div>
@@ -313,7 +313,7 @@ module.exports = function (request, response, server) {
       </div>
       <div class="command-block">
         <div class="command-line"><span class="cmd">!edit</span> <span class="aliases">(!edittask, !taskedit)</span></div>
-        <div class="command-desc">!edit [new name] changes your focused task. !edit [number] [new name] edits a specific&nbsp;task.</div>
+        <div class="command-desc">!edit [new name] changes your focused task. !edit [number] [new&nbsp;name] edits a specific&nbsp;task.</div>
       </div>
       <div class="command-block">
         <div class="command-line"><span class="cmd">!remove</span> <span class="aliases">(!delete, !removetask, !r)</span></div>
@@ -321,7 +321,7 @@ module.exports = function (request, response, server) {
       </div>
       <div class="command-block">
         <div class="command-line"><span class="cmd">!undo</span> <span class="aliases">(!undone)</span></div>
-        <div class="command-desc">Mark a completed task incomplete again. !undo (most recent) or !undo [number].</div>
+        <div class="command-desc">Mark a completed task incomplete again. !undo (most recent) or !undo&nbsp;[number].</div>
       </div>
       <div class="command-block">
         <div class="command-line"><span class="cmd">!log</span></div>
