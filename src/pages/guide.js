@@ -292,7 +292,7 @@ module.exports = function (request, response, server) {
         <h2>Tasks</h2>
         <p class="section-intro">We have our own task bot. You can track multiple tasks at once. Your &ldquo;focused&rdquo; task keeps track of time spent. If you finish at least 3 tasks in a stream, you'll get 2k pawggers at the end of the day. Let's get stuff&nbsp;done!</p>
         <div class="command-block">
-        <div class="command-line"><span class="cmd">!task</span> <span class="aliases">(!add, !addtask, !c, !check, !mytask, !now, !taskadd, !taska, !todo)</span></div>
+        <div class="command-line"><span class="cmd">!task</span> <span class="aliases">(!a, !add, !addtask, !c, !check, !mytask, !now, !taskadd, !taska, !todo)</span></div>
         <div class="command-desc">Add task(s) with !task [name]. Separate several with commas or semicolons (e.g. !task email; slides). !task alone shows your focused task with its elapsed&nbsp;time.</div>
       </div>
       <div class="command-block">

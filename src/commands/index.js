@@ -31,6 +31,7 @@ module.exports = {
   '!t': require('./t'),
 
   // task
+  '!a': require('./task'),
   '!add': require('./task'),
   '!addtask': require('./task'),
   '!c': require('./task'),
