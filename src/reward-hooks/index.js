@@ -1,5 +1,5 @@
 const Rewards = {
-  BuriedPawggers: '7ed085c4-fe8a-4ba4-afd4-72f49583092b',
+  BuriedPawggers: '14e531d6-97bb-415f-ba72-5e360c12d608',
   CheckIn: '9cd8cf57-bf98-449b-8cb2-d51422893c69',
   EarlyBirds: '38d4c179-b2fb-42ca-bbfb-9a4b22ffd8d0',
   GiveawayEntry: 'dc83e251-b7a9-4e62-9dbf-9f403932cca5',
