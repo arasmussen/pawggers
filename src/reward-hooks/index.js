@@ -1,15 +1,15 @@
 const Rewards = {
-  BuriedPawggers: '14e531d6-97bb-415f-ba72-5e360c12d608',
-  CheckIn: '9cd8cf57-bf98-449b-8cb2-d51422893c69',
-  EarlyBirds: '38d4c179-b2fb-42ca-bbfb-9a4b22ffd8d0',
-  GiveawayEntry: 'dc83e251-b7a9-4e62-9dbf-9f403932cca5',
-  Hydrate: '1b00178a-fef6-4375-b1a1-c16975bb54c6',
-  PetEmmy: '29e054a3-38bd-49bc-a05e-cc0612634a18',
-  Zoomies: 'b5a08d5c-d391-4b8a-bb52-cf5c199e1030',
-  GameBreak: '54e2cbbe-93cb-4681-81de-7460423f251c',
-  CultureBreak: '118b733c-e104-45de-a4f8-21dad6403d8f',
-  MusicBreak: 'd6e700bb-ff96-4377-9455-bbe7dc0970b9',
-  WatchBreak: '1c908f03-3af4-469d-9453-5d9ff388fca5',
+  BuriedPawggers: '5aa81e72-5708-434c-ac2e-3dd45e94aa2f',
+  CheckIn: '077911f2-ee5a-41e9-b386-54952e40873d',
+  EarlyBirds: '18e618a5-476f-4f63-a353-8c6ff9b5562c',
+  GiveawayEntry: '4ab117c9-da32-4ea6-b411-78bc65b4decd',
+  Hydrate: '24bc0256-ad10-47c0-9564-b97fe440ec7a',
+  PetEmmy: 'fc268e39-e2f4-4676-a1b4-dfc8282d9336',
+  Zoomies: 'd1fad0bd-6b82-4f1f-a3bf-996a2384df6f',
+  GameBreak: '85e194ec-5f62-482a-bfd5-35d338ad5ee9',
+  CultureBreak: '4bdf28a0-3b6f-4768-bb26-1479c8fbd7c3',
+  MusicBreak: '5d064c6a-7c1e-44b1-b069-be628e509df0',
+  WatchBreak: '41a5bd8b-7106-47a0-83cc-9ada96702d8b',
 };
 
 module.exports = {
