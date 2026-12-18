@@ -383,6 +383,7 @@ const PageJS = `
   }
 
   // Snow: soft dots drifting down the whole screen, drawn on one canvas.
+  const SnowEnabled = false; // falling snow is switched off for now; set to true to bring it back
   const SnowflakeCount = 28;
   const BlurredShare = 0.4;
 
@@ -468,7 +469,9 @@ const PageJS = `
   }
 
   function main() {
-    initSnow();
+    if (SnowEnabled) {
+      initSnow();
+    }
     initSocket();
   }
 
