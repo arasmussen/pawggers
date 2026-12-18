@@ -69,7 +69,9 @@ const PageCSS = `
     left: 0;
     line-height: 56px;
     font-weight: 400;
-    font-size: 26px;
+    font-family: 'Red Hat Mono', monospace;
+    font-size: 22px;
+    opacity: 0.85;
     letter-spacing: 0.02em;
     white-space: nowrap;
     text-transform: lowercase;
@@ -166,7 +168,7 @@ const PageJS = `
   const Icons = ${JSON.stringify(Icons)};
   const SVGNamespace = 'http://www.w3.org/2000/svg';
   const TransitionMS = 400;
-  const TickerSpeed = 35; // pixels per second
+  const TickerSpeed = 22; // pixels per second
 
   let tickerAnimation = null;
 
@@ -369,6 +371,13 @@ const PageJS = `
       fillCard(data);
       card.classList.add('visible');
       startTicker(data.message || '');
+      // The message font downloads on first use and changes the text's width, so set the
+      // loop up again once it arrives (otherwise the loop would jump at the seam).
+      document.fonts.load("400 22px 'Red Hat Mono'").then(() => {
+        if (shownKey === key) {
+          startTicker(data.message || '');
+        }
+      }, () => {});
       ticker.classList.toggle('visible', Boolean(data.message));
     }, wasShowing ? TransitionMS : 0);
   }
@@ -405,14 +414,14 @@ const PageJS = `
     resize();
 
     function createFlake(startAnywhere) {
-      const size = 1.5 + Math.random() * 3; // radius in px
+      const size = 2.5 + Math.random() * 4.5; // radius in px
       return {
         x: Math.random() * width,
         y: startAnywhere ? Math.random() * height : -10,
         size,
         // bigger flakes read as closer, so they fall faster and look brighter
-        speed: 18 + size * 9 + Math.random() * 12, // px per second
-        opacity: 0.2 + (size / 4.5) * 0.35,
+        speed: 18 + size * 6 + Math.random() * 12, // px per second
+        opacity: 0.2 + (size / 7) * 0.35,
         // some flakes are out of focus: drawn larger with a soft edge
         blurred: Math.random() < BlurredShare,
         swayAmount: 10 + Math.random() * 25,
@@ -477,7 +486,7 @@ const PageJS = `
     document.addEventListener('DOMContentLoaded', main);
   }
 `;
-const PageLink = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&display=swap" rel="stylesheet">';
+const PageLink = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400&family=Rubik:wght@400;600;700&display=swap" rel="stylesheet">';
 
 module.exports = function(request, response, server) {
   console.log(`[${new Date().toISOString()}] /api/live-recital-view`);
