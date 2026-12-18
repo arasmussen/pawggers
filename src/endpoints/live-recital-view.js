@@ -383,7 +383,7 @@ const PageJS = `
   }
 
   // Snow: soft dots drifting down the whole screen, drawn on one canvas.
-  const SnowflakeCount = 60;
+  const SnowflakeCount = 40;
   const BlurredShare = 0.4;
 
   // one soft-edged dot, drawn once and reused for every blurred flake (cheaper than a blur filter)
