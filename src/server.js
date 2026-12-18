@@ -3,6 +3,7 @@ const { URL } = require('url');
 
 const socket = require('./managers/socket');
 require('./managers/ttol-manager');
+require('./managers/recital-manager');
 require('./managers/sub-manager');
 const twitch = require('./managers/twitch');
 
@@ -22,6 +23,7 @@ const Endpoints = {
   '/api/live-task-view': require('./endpoints/live-task-view'),
   '/api/live-task-view-decoy': require('./endpoints/live-task-view-decoy'),
   '/api/live-stream-stats': require('./endpoints/live-stream-stats'),
+  '/api/live-recital-view': require('./endpoints/live-recital-view'),
   '/api/live-ttol-view': require('./endpoints/live-ttol-view'),
   '/api/redeem-queue': require('./endpoints/redeem-queue'),
   '/api/reward-redeemed': require('./endpoints/reward-redeemed'),

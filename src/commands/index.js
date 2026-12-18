@@ -27,6 +27,14 @@ module.exports = {
   '!top': require('./leaderboard'),
   '!finalwheel': require('./finalwheel'),
 
+  // recital
+  '!performer': require('./recital').performer,
+  '!lineup': require('./recital').lineup,
+  '!nextact': require('./recital').nextact,
+  '!prevact': require('./recital').prevact,
+  '!setact': require('./recital').setact,
+  '!clearact': require('./recital').clearact,
+
   // quotes
   '!t': require('./t'),
 
