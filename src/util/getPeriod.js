@@ -1,8 +1,6 @@
+const getPacificDate = require('./getPacificDate');
+
 module.exports = function getPeriod() {
-  const now = new Date();
-  const period = {
-    month: now.getMonth() + 1,
-    year: now.getFullYear(),
-  };
+  const period = getPacificDate();
   return JSON.stringify(`${period.month}/${period.year}`);
 }

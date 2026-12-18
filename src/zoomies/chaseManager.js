@@ -3,6 +3,7 @@ const config = require('../config');
 const database = require('../database');
 const getPeriod = require('../util/getPeriod');
 const isMod = require('../util/isMod');
+const recordDailyPawggersEarned = require('../util/recordDailyPawggersEarned');
 
 function getTwitch() {
   return require('../managers/twitch');
@@ -154,6 +155,7 @@ function finishZoomiesChase(options) {
   userSpendTable[period][winner.userId].spend = userSpendTable[period][winner.userId].spend || 0;
   userSpendTable[period][winner.userId].spend += pawggers;
   database.set('userSpendTable', userSpendTable);
+  recordDailyPawggersEarned(String(winner.userId), winner.userName, pawggers);
 
   recordWinnerWin(winner.userId, winner.userName);
   database.set(DB_KEY, null);

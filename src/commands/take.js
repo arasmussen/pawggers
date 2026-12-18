@@ -3,6 +3,7 @@ const { ClientRequest } = require('http');
 const database = require('../database');
 const getPeriod = require('../util/getPeriod');
 const isSarah = require('../util/isSarah');
+const recordDailyPawggersEarned = require('../util/recordDailyPawggersEarned');
 
 module.exports = function(context) {
   const { client, target } = context;
@@ -91,9 +92,13 @@ module.exports = function(context) {
   userSpendTable[period] = userSpendTable[period] || {};
   userSpendTable[period][userID] = userSpendTable[period][userID] || {};
   userSpendTable[period][userID].spend = userSpendTable[period][userID].spend || 0;
+  const spendBefore = userSpendTable[period][userID].spend;
   userSpendTable[period][userID].spend -= amount;
   userSpendTable[period][userID].spend = Math.max(userSpendTable[period][userID].spend, 0);
   database.set('userSpendTable', userSpendTable);
+  // take the same amount off the daily leaderboard
+  const taken = Math.max(spendBefore, 0) - userSpendTable[period][userID].spend;
+  recordDailyPawggersEarned(userID, userTable[userID]?.name || username, -taken);
 
   // get spend
   const spend = abbreviateNumber(Number(userSpendTable[period][userID].spend));

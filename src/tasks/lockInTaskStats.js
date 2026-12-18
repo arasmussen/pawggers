@@ -1,12 +1,13 @@
 const database = require('../database');
+const getPacificDate = require('../util/getPacificDate');
 
 /**
  * Get current month key for stats (YYYY-MM).
  */
 function getMonthKey() {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const now = getPacificDate();
+  const year = now.year;
+  const month = String(now.month).padStart(2, '0');
   return `${year}-${month}`;
 }
 

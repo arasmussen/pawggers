@@ -1,5 +1,6 @@
 const database = require('../database');
 const getPeriod = require('../util/getPeriod');
+const recordDailyPawggersEarned = require('../util/recordDailyPawggersEarned');
 const socket = require('../managers/socket');
 const generateLiveStreamStatsBody = require('../tasks/generateLiveStreamStatsBody');
 
@@ -56,6 +57,8 @@ module.exports = function(request, response) {
     userSpendTable[period][user.id].spend = userSpendTable[period][user.id].spend || 0;
     userSpendTable[period][user.id].spend -= spend;
     database.set('userSpendTable', userSpendTable);
+    // take the refund off the daily leaderboard too
+    recordDailyPawggersEarned(user.id, user.name, -spend);
 
     let userTable = database.get('userTable');
     userTable = userTable || {};
