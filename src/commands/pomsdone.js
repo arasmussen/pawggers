@@ -6,6 +6,9 @@ const recordDailyPawggersEarned = require('../util/recordDailyPawggersEarned');
 const setupTaskTable = require('../tasks/setupTaskTable');
 const { taskSay } = require('../tasks/taskUtils');
 
+// Wait before sending the end-of-day chat messages.
+const MessageDelayMs = 1000;
+
 module.exports = function(context) {
   const { client, target } = context;
 
@@ -83,16 +86,21 @@ module.exports = function(context) {
     recordDailyPawggersEarned(userID, userTable?.[userID]?.name || 'Unknown', 2000);
   });
 
-  // print results
-  taskSay(client, target, `We've finished our poms for the day. Good job gang!`);
+  // print results, after a short delay
+  const messages = [`We've finished our poms for the day. Good job gang!`];
 
   // update if record broken
   if (totalCompletedTasks > statsTable.completedTaskRecord) {
     statsTable.completedTaskRecord = totalCompletedTasks;
-    taskSay(client, target, `We've set a new daily completed tasks RECORD of ${totalCompletedTasks}!`);
+    messages.push(`We've set a new daily completed tasks RECORD of ${totalCompletedTasks}!`);
     database.set('statsTable', statsTable);
   }
 
-  taskSay(client, target, `${totalCompletedTasks} tasks completed today—heck yeah! ${userIDsWithThreeTasks.length} people completed 3 or more tasks today! They have each earned 2,000 pawggers emmmyCheer`)
-}
+  messages.push(`${totalCompletedTasks} tasks completed today—heck yeah! ${userIDsWithThreeTasks.length} people completed 3 or more tasks today! They have each earned 2,000 pawggers emmmyCheer`);
 
+  setTimeout(() => {
+    messages.forEach((message) => {
+      taskSay(client, target, message);
+    });
+  }, MessageDelayMs);
+}
