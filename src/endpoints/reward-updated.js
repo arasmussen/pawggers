@@ -7,6 +7,22 @@ module.exports = function(request, response) {
   console.log(`[${new Date().toISOString()}] /api/reward-updated`);
   const data = request.postData;
 
+  const msgType = (request.headers['twitch-eventsub-message-type'] || '').toLowerCase();
+
+  if (msgType === 'webhook_callback_verification' && data?.challenge) {
+    response.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+    response.end(data.challenge);
+    console.log('EventSub: reward-updated callback verified');
+    return;
+  }
+
+  if (msgType === 'revocation') {
+    response.writeHead(200, { 'Content-Type': 'application/json' });
+    response.end('{}');
+    console.warn('EventSub: reward-updated subscription revoked');
+    return;
+  }
+
   // data validation
   if (!data?.event?.user_id ||
       !data?.event?.user_name ||

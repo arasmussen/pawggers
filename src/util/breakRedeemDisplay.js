@@ -1,11 +1,10 @@
-/**
- * Reward IDs for break redeems (keep in sync with src/reward-hooks/index.js).
- */
+const Rewards = require('./rewardIds');
+
 const IDS = {
-  gameBreak: 'eec682f1-8e79-40c0-b580-f12bd4dd869c',
-  cultureBreak: '72643134-9360-48f0-9763-2dc2f0768c7b',
-  musicBreak: 'b8a53ce8-851c-44d7-b529-ec40367b0fb7',
-  watchBreak: '83af6303-7555-49b4-9881-1507fd1f5cee',
+  gameBreak: Rewards.GameBreak,
+  cultureBreak: Rewards.CultureBreak,
+  musicBreak: Rewards.MusicBreak,
+  watchBreak: Rewards.WatchBreak,
 };
 
 /**
