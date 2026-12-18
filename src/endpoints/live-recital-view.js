@@ -71,7 +71,7 @@ const PageCSS = `
     font-weight: 400;
     font-family: 'Red Hat Mono', monospace;
     font-size: 22px;
-    opacity: 0.92;
+    opacity: 0.96;
     letter-spacing: 0.02em;
     white-space: nowrap;
     text-transform: lowercase;
@@ -383,7 +383,7 @@ const PageJS = `
   }
 
   // Snow: soft dots drifting down the whole screen, drawn on one canvas.
-  const SnowflakeCount = 40;
+  const SnowflakeCount = 28;
   const BlurredShare = 0.4;
 
   // one soft-edged dot, drawn once and reused for every blurred flake (cheaper than a blur filter)
@@ -421,7 +421,7 @@ const PageJS = `
         size,
         // bigger flakes read as closer, so they fall faster and look brighter
         speed: 18 + size * 6 + Math.random() * 12, // px per second
-        opacity: 0.5 + (size / 7) * 0.4,
+        opacity: 1,
         // some flakes are out of focus: drawn larger with a soft edge
         blurred: Math.random() < BlurredShare,
         swayAmount: 10 + Math.random() * 25,
@@ -497,7 +497,7 @@ module.exports = function(request, response, server) {
   // respond
   response.writeHead(200, { 'Content-Type': 'text/html' });
   response.end(renderHTML({
-    body: '<canvas id="snow"></canvas><div id="ticker"><div id="tickerText"></div></div><div id="card"><svg id="pile" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pileFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.8" stop-color="#ffffff"/><stop offset="0.9" stop-color="#b7c7da"/><stop offset="1" stop-color="#b7c7da"/></linearGradient></defs><path id="pilePath" fill="url(#pileFill)"/></svg><div id="name"></div><div id="bio"></div><div id="socials"></div></div>',
+    body: '<canvas id="snow"></canvas><div id="ticker"><div id="tickerText"></div></div><div id="card"><svg id="pile" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pileFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEFCFD"/><stop offset="0.8" stop-color="#EEFCFD"/><stop offset="0.9" stop-color="#b7c7da"/><stop offset="1" stop-color="#b7c7da"/></linearGradient></defs><path id="pilePath" fill="url(#pileFill)"/></svg><div id="name"></div><div id="bio"></div><div id="socials"></div></div>',
     css: PageCSS,
     includeSocketIO: true,
     js: PageJS,
