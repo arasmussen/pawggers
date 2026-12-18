@@ -10,6 +10,7 @@ module.exports = {
   GiveawayEntry: '4ab117c9-da32-4ea6-b411-78bc65b4decd',
   Hydrate: '24bc0256-ad10-47c0-9564-b97fe440ec7a',
   PetEmmy: 'fc268e39-e2f4-4676-a1b4-dfc8282d9336',
+  PlayForPawggers: '4e05a45a-f94a-4b4d-ab63-71836b06bf35',
   Zoomies: 'd1fad0bd-6b82-4f1f-a3bf-996a2384df6f',
   GameBreak: '85e194ec-5f62-482a-bfd5-35d338ad5ee9',
   CultureBreak: '4bdf28a0-3b6f-4768-bb26-1479c8fbd7c3',

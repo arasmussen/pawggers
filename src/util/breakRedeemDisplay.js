@@ -2,6 +2,7 @@ const Rewards = require('./rewardIds');
 
 const IDS = {
   gameBreak: Rewards.GameBreak,
+  playForPawggers: Rewards.PlayForPawggers,
   cultureBreak: Rewards.CultureBreak,
   musicBreak: Rewards.MusicBreak,
   watchBreak: Rewards.WatchBreak,
@@ -25,6 +26,10 @@ function getBreakDisplayLine(entry) {
 
   if (rid === IDS.gameBreak) {
     return userInput ? `game: ${userInput}` : '';
+  }
+  // play for pawggers works like a game break, with its own label
+  if (rid === IDS.playForPawggers) {
+    return userInput ? `PvP game: ${userInput}` : '';
   }
   if (rid === IDS.cultureBreak) {
     return 'memes';
@@ -51,7 +56,7 @@ function getRedeemChatShortLabel(entry) {
   }
 
   const rid = String(entry.reward?.id || '');
-  if (rid === IDS.gameBreak) return 'game break';
+  if (rid === IDS.gameBreak || rid === IDS.playForPawggers) return 'game break';
   if (rid === IDS.cultureBreak) return 'memes';
   if (rid === IDS.musicBreak) return 'music break';
   if (rid === IDS.watchBreak) return 'watch break';
