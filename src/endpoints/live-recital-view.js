@@ -71,7 +71,7 @@ const PageCSS = `
     font-weight: 400;
     font-family: 'Red Hat Mono', monospace;
     font-size: 22px;
-    opacity: 0.85;
+    opacity: 0.92;
     letter-spacing: 0.02em;
     white-space: nowrap;
     text-transform: lowercase;
@@ -421,7 +421,7 @@ const PageJS = `
         size,
         // bigger flakes read as closer, so they fall faster and look brighter
         speed: 18 + size * 6 + Math.random() * 12, // px per second
-        opacity: 0.2 + (size / 7) * 0.35,
+        opacity: 0.5 + (size / 7) * 0.4,
         // some flakes are out of focus: drawn larger with a soft edge
         blurred: Math.random() < BlurredShare,
         swayAmount: 10 + Math.random() * 25,
