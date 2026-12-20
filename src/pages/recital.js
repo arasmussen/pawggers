@@ -20,6 +20,19 @@ const PageCSS = `
     text-transform: lowercase;
   }
 
+  /* a second, out-of-focus snow hill sloping down from the left, behind the program */
+  #mound {
+    position: fixed;
+    left: -30px;
+    bottom: -30px;
+    width: clamp(520px, 62vw, 1150px);
+    aspect-ratio: 5 / 2;
+    overflow: visible;
+    filter: blur(10px);
+    opacity: 0.8;
+    pointer-events: none;
+  }
+
   /* emmy sledding down the hill, pinned to the bottom right corner in front of the program */
   #art {
     position: fixed;
@@ -172,7 +185,7 @@ const PageCSS = `
 
   /* narrow screens: keep the art small so it covers less of the program */
   @media (max-width: 900px) {
-    #art {
+    #art, #mound {
       width: 480px;
     }
   }
@@ -319,7 +332,7 @@ module.exports = function(request, response, server) {
   // respond
   response.writeHead(200, { 'Content-Type': 'text/html' });
   response.end(renderHTML({
-    body: `<img id="art" src="/images/emmy-recital.png" alt=""><canvas id="snow"></canvas><header><div class="brand">emmyHQ</div><h1>holiday recital</h1><div class="when">wed dec 23, 3:30pm <span class="keepCase">PT</span><br><a href="https://twitch.tv/xhumming">twitch.tv/xhumming</a></div></header>${renderProgram()}`,
+    body: `<svg id="mound" viewBox="0 0 1000 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 40 C 260 60 620 210 1000 400 L 0 400 Z" fill="#EEFCFD"/></svg><img id="art" src="/images/emmy-recital.png" alt=""><canvas id="snow"></canvas><header><div class="brand">emmyHQ</div><h1>holiday recital</h1><div class="when">wed dec 23, 3:30pm <span class="keepCase">PT</span><br><a href="https://twitch.tv/xhumming">twitch.tv/xhumming</a></div></header>${renderProgram()}`,
     css: PageCSS,
     includeSocketIO: true,
     js: PageJS,
