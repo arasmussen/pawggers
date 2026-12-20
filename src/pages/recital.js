@@ -25,8 +25,8 @@ const PageCSS = `
     position: fixed;
     left: -30px;
     bottom: -30px;
-    width: clamp(520px, 62vw, 1150px);
-    aspect-ratio: 5 / 2;
+    width: clamp(640px, 88vw, 1700px);
+    aspect-ratio: 7 / 2;
     overflow: visible;
     filter: blur(10px);
     opacity: 0.8;
@@ -185,7 +185,7 @@ const PageCSS = `
 
   /* narrow screens: keep the art small so it covers less of the program */
   @media (max-width: 900px) {
-    #art, #mound {
+    #art {
       width: 480px;
     }
   }
