@@ -3,35 +3,68 @@ const recital = require('../recital/recital');
 const renderHTML = require('../util/renderHTML');
 const socketServer = require('../managers/socket');
 
+// Colours come from the holiday recital banner art.
 const PageCSS = `
   html {
     min-height: 100%;
-    background: #ffecdc;
-    background: linear-gradient(340deg, #ffc3b5, #ffecdc) fixed;
+    background: #9cd7dd;
+    background: linear-gradient(160deg, #89ced4, #b9e7eb) fixed;
   }
   body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 50px 20px 70px 20px;
+    padding: 56px 20px 80px 20px;
     font-family: 'Rubik', sans-serif;
-    color: #333;
+    color: #2c6a72;
+    text-transform: lowercase;
   }
 
-  h1 {
-    margin: 0;
-    font-size: 46px;
-    line-height: 1.15;
-    text-align: center;
-    color: #fc7354;
+  #snow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
   }
-  .subtitle {
-    margin: 8px 0 36px 0;
-    font-size: 14px;
+  header, #program, .empty {
+    position: relative; /* keeps the page content above the snow */
+  }
+
+  header {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 0 34px 0;
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(60, 140, 150, 0.35);
+  }
+  .brand {
+    font-size: 20px;
     font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #d19588;
+  }
+  /* emmyHQ and PT keep their capitals, as on the banner */
+  .brand, .keepCase {
+    text-transform: none;
+  }
+  h1 {
+    margin: 2px 0 14px 0;
+    font-family: 'Salsa', 'Rubik', sans-serif;
+    font-size: 58px;
+    font-weight: 400;
+    line-height: 1.15;
+  }
+  .when {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .when a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .when a:hover {
+    text-decoration: underline;
   }
 
   #program {
@@ -48,7 +81,7 @@ const PageCSS = `
     gap: 14px;
     margin: 0 0 8px 0;
     padding: 14px 18px;
-    background: rgba(255, 255, 255, 0.6);
+    background: rgba(238, 252, 253, 0.78);
     border: 2px solid transparent;
     border-radius: 14px;
     transition: background 0.3s ease, border-color 0.3s ease;
@@ -59,7 +92,7 @@ const PageCSS = `
     font-size: 14px;
     font-weight: 600;
     text-align: right;
-    color: #d19588;
+    color: #fd854e;
   }
   .details {
     flex: 1;
@@ -73,7 +106,7 @@ const PageCSS = `
   .description {
     margin-top: 1px;
     font-size: 15px;
-    color: #666;
+    color: #4d8b93;
     overflow-wrap: anywhere;
   }
 
@@ -82,18 +115,17 @@ const PageCSS = `
     flex-shrink: 0;
     align-self: center;
     padding: 3px 10px;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.04em;
     white-space: nowrap;
     color: #fff;
-    background: #fc7354;
+    background: #fd854e;
     border-radius: 999px;
   }
   .act.current {
     background: #fff;
-    border-color: #fc7354;
+    border-color: #fd854e;
   }
   .act.current .onNow {
     display: block;
@@ -104,29 +136,29 @@ const PageCSS = `
     align-items: center;
     gap: 14px;
     margin: 22px 0;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #d19588;
+    letter-spacing: 0.08em;
+    color: #fff;
+    text-shadow: 0 1px 6px rgba(60, 140, 150, 0.35);
   }
   .intermission::before,
   .intermission::after {
     content: '';
     flex: 1;
     height: 2px;
-    background: rgba(209, 149, 136, 0.45);
+    background: rgba(255, 255, 255, 0.7);
     border-radius: 2px;
   }
 
   .empty {
     font-size: 16px;
-    color: #666;
+    color: #fff;
   }
 
   @media (max-width: 480px) {
     h1 {
-      font-size: 36px;
+      font-size: 40px;
     }
   }
 `;
@@ -151,24 +183,100 @@ const PageJS = `
     });
   }
 
+  // Soft snow drifting down behind the program.
+  function initSnow() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    const canvas = document.getElementById('snow');
+    const context = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // one soft-edged dot, drawn once and reused for every flake
+    const sprite = document.createElement('canvas');
+    sprite.width = sprite.height = 64;
+    const spriteContext = sprite.getContext('2d');
+    const gradient = spriteContext.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gradient.addColorStop(0, 'rgba(255, 255, 255, 1)');
+    gradient.addColorStop(0.55, 'rgba(255, 255, 255, 0.85)');
+    gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    spriteContext.fillStyle = gradient;
+    spriteContext.fillRect(0, 0, 64, 64);
+
+    function createFlake(startAnywhere) {
+      const size = 3 + Math.random() * 7; // radius in px, soft edge included
+      return {
+        x: Math.random() * width,
+        y: startAnywhere ? Math.random() * height : -size,
+        size,
+        speed: 12 + size * 3 + Math.random() * 10, // px per second
+        opacity: 0.6 + Math.random() * 0.35,
+        swayAmount: 8 + Math.random() * 20,
+        swaySpeed: 0.3 + Math.random() * 0.5,
+        swayOffset: Math.random() * Math.PI * 2,
+      };
+    }
+
+    // fewer flakes on small screens
+    const count = Math.max(20, Math.min(60, Math.round(window.innerWidth / 22)));
+    const flakes = [];
+    for (let i = 0; i < count; i++) {
+      flakes.push(createFlake(true));
+    }
+
+    let lastTime = null;
+    function draw(time) {
+      const elapsed = lastTime === null ? 0 : Math.min((time - lastTime) / 1000, 0.1);
+      lastTime = time;
+
+      context.clearRect(0, 0, width, height);
+      flakes.forEach((flake, i) => {
+        flake.y += flake.speed * elapsed;
+        if (flake.y > height + flake.size) {
+          flakes[i] = flake = createFlake(false);
+        }
+        const x = flake.x + Math.sin(time / 1000 * flake.swaySpeed + flake.swayOffset) * flake.swayAmount;
+        context.globalAlpha = flake.opacity;
+        context.drawImage(sprite, x - flake.size, flake.y - flake.size, flake.size * 2, flake.size * 2);
+      });
+      context.globalAlpha = 1;
+
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  }
+
+  function main() {
+    initSnow();
+    initSocket();
+  }
+
   if (document.readyState === 'complete' || document.readyState === 'interactive') {
-    setTimeout(initSocket, 0);
+    setTimeout(main, 0);
   } else {
-    document.addEventListener('DOMContentLoaded', initSocket);
+    document.addEventListener('DOMContentLoaded', main);
   }
 `;
-const PageLink = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&display=swap" rel="stylesheet">';
+const PageLink = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Salsa&family=Rubik:wght@400;600;700&display=swap" rel="stylesheet">';
 
 function renderProgram() {
   const program = recital.getProgram();
   if (!program.some((entry) => !entry.intermission)) {
-    return '<p class="empty">The program is coming soon.</p>';
+    return '<p class="empty">the program is coming soon.</p>';
   }
 
   const currentIndex = recital.getIndex();
   const rows = program.map((entry) => {
     if (entry.intermission) {
-      return '<li class="intermission">Intermission</li>';
+      return '<li class="intermission">intermission</li>';
     }
 
     const description = entry.act ? `<div class="description">${escapeHTML(entry.act)}</div>` : '';
@@ -176,7 +284,7 @@ function renderProgram() {
     return `<li class="act${current}" data-index="${entry.index}">
       <div class="number">${entry.index + 1}</div>
       <div class="details"><div class="performer">${escapeHTML(entry.name)}</div>${description}</div>
-      <div class="onNow">On now</div>
+      <div class="onNow">on now</div>
     </li>`;
   });
   return `<ol id="program">${rows.join('')}</ol>`;
@@ -191,11 +299,11 @@ module.exports = function(request, response, server) {
   // respond
   response.writeHead(200, { 'Content-Type': 'text/html' });
   response.end(renderHTML({
-    body: `<h1>Holiday Recital</h1><p class="subtitle">Show program</p>${renderProgram()}`,
+    body: `<canvas id="snow"></canvas><header><div class="brand">emmyHQ</div><h1>holiday recital</h1><div class="when">wed dec 23, 3:30pm <span class="keepCase">PT</span><br><a href="https://twitch.tv/xhumming">twitch.tv/xhumming</a></div></header>${renderProgram()}`,
     css: PageCSS,
     includeSocketIO: true,
     js: PageJS,
     link: PageLink,
-    title: 'Holiday Recital Program',
+    title: 'emmyHQ holiday recital',
   }));
 }
