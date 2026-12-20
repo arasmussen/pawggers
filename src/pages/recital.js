@@ -66,7 +66,7 @@ const PageCSS = `
     max-width: 560px;
     margin: 0 0 34px 0;
     color: #fff;
-    text-shadow: 0 2px 10px rgba(60, 140, 150, 0.35);
+    text-shadow: 0 2px 10px rgba(60, 140, 150, 0.47);
   }
   .brand {
     font-size: 20px;
@@ -170,7 +170,7 @@ const PageCSS = `
     font-weight: 600;
     letter-spacing: 0.08em;
     color: #fff;
-    text-shadow: 0 1px 6px rgba(60, 140, 150, 0.35);
+    text-shadow: 0 1px 6px rgba(60, 140, 150, 0.47);
   }
   .intermission::before,
   .intermission::after {
