@@ -43,6 +43,8 @@ const PageCSS = `
     transform: translateY(30%);
     max-width: none;
     z-index: 2; /* the program scrolls underneath it */
+    /* soft shadow that follows the shape of the hill and emmy, cast onto what is behind */
+    filter: drop-shadow(0 -3px 12px rgba(44, 106, 114, 0.22));
     pointer-events: none;
   }
 
