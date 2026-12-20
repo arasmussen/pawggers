@@ -86,7 +86,8 @@ function lineup(context) {
 const nextact = modsOnly((context) => {
   const { client, target } = context;
   const performers = recital.getLineup();
-  const currentIndex = recital.getIndex();
+  // if the stage was cleared (intermission), carry on from the last act that performed
+  const currentIndex = recital.getIndex() ?? recital.getLastIndex();
   const nextIndex = currentIndex === null ? 0 : currentIndex + 1;
 
   if (nextIndex >= performers.length) {
@@ -101,7 +102,17 @@ const nextact = modsOnly((context) => {
 const prevact = modsOnly((context) => {
   const { client, target } = context;
   const currentIndex = recital.getIndex();
-  if (currentIndex === null || currentIndex === 0) {
+  if (currentIndex === null) {
+    // stage is clear: bring back whoever was on last
+    const lastIndex = recital.getLastIndex();
+    if (lastIndex === null) {
+      client.say(target, `there's no act before this one`);
+      return;
+    }
+    goTo(context, lastIndex);
+    return;
+  }
+  if (currentIndex === 0) {
     client.say(target, `there's no act before this one`);
     return;
   }

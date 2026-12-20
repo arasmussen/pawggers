@@ -58,9 +58,7 @@ function getLineup() {
     });
 }
 
-// index into the lineup, or null when nobody is on stage
-function getIndex() {
-  const index = database.get(TableKey)?.index;
+function validIndex(index) {
   const lineup = getLineup();
   if (!Number.isInteger(index) || index < 0 || index >= lineup.length) {
     return null;
@@ -68,8 +66,21 @@ function getIndex() {
   return index;
 }
 
+// index into the lineup, or null when nobody is on stage
+function getIndex() {
+  return validIndex(database.get(TableKey)?.index);
+}
+
+// The most recent act to take the stage, even if the stage has been cleared since.
+// Lets the show pick up where it left off after an intermission.
+function getLastIndex() {
+  return validIndex(database.get(TableKey)?.lastIndex);
+}
+
 function setIndex(index) {
-  database.set(TableKey, { index });
+  // clearing the stage (null) keeps the last act remembered
+  const lastIndex = index === null ? getLastIndex() : index;
+  database.set(TableKey, { index, lastIndex });
 }
 
 function getCurrent() {
@@ -95,6 +106,7 @@ module.exports = {
   generateRecitalData,
   getCurrent,
   getIndex,
+  getLastIndex,
   getLineup,
   setIndex,
 };
