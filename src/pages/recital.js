@@ -2,6 +2,7 @@ const escapeHTML = require('../util/escapeHTML');
 const recital = require('../recital/recital');
 const renderHTML = require('../util/renderHTML');
 const socketServer = require('../managers/socket');
+const { URL } = require('url');
 
 // Colours come from the holiday recital banner art.
 const PageCSS = `
@@ -208,7 +209,8 @@ const PageJS = `
   }
 
   function initSocket() {
-    if (typeof io === 'undefined') {
+    // a design preview (?current=) stays as rendered instead of following the real stage
+    if (typeof io === 'undefined' || document.querySelector('#program[data-preview]')) {
       return;
     }
     const socket = io();
@@ -302,13 +304,14 @@ const PageJS = `
 `;
 const PageLink = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Salsa&family=Rubik:wght@400;600;700&display=swap" rel="stylesheet">';
 
-function renderProgram() {
+// previewIndex: act to show as on now, for checking the design (see ?current= below)
+function renderProgram(previewIndex) {
   const program = recital.getProgram();
   if (!program.some((entry) => !entry.intermission)) {
     return '<p class="empty">the program is coming soon.</p>';
   }
 
-  const currentIndex = recital.getIndex();
+  const currentIndex = previewIndex === null ? recital.getIndex() : previewIndex;
   const rows = program.map((entry) => {
     if (entry.intermission) {
       return '<li class="intermission">intermission</li>';
@@ -322,7 +325,8 @@ function renderProgram() {
       <div class="onNow">on now</div>
     </li>`;
   });
-  return `<ol id="program">${rows.join('')}</ol>`;
+  const preview = previewIndex === null ? '' : ' data-preview="true"';
+  return `<ol id="program"${preview}>${rows.join('')}</ol>`;
 }
 
 module.exports = function(request, response, server) {
@@ -331,10 +335,15 @@ module.exports = function(request, response, server) {
   // start socket server
   socketServer.start(server);
 
+  // /recital?current=3 shows act 3 highlighted without touching the real stage
+  const url = new URL(request.url, 'https://emmy.dog/');
+  const currentParam = Number(url.searchParams.get('current'));
+  const previewIndex = Number.isInteger(currentParam) && currentParam >= 1 ? currentParam - 1 : null;
+
   // respond
   response.writeHead(200, { 'Content-Type': 'text/html' });
   response.end(renderHTML({
-    body: `<svg id="mound" viewBox="0 0 1000 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 40 C 200 45 380 150 560 262 C 700 348 850 388 1000 394 L 1000 400 L 0 400 Z" fill="#EEFCFD"/></svg><img id="art" src="/images/emmy-recital.png" alt=""><canvas id="snow"></canvas><header><div class="brand">emmyHQ</div><h1>holiday recital</h1><div class="when">wed dec 23, 3:30pm <span class="keepCase">PT</span><br><a href="https://twitch.tv/xhumming">twitch.tv/xhumming</a></div></header>${renderProgram()}`,
+    body: `<svg id="mound" viewBox="0 0 1000 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 40 C 200 45 380 150 560 262 C 700 348 850 388 1000 394 L 1000 400 L 0 400 Z" fill="#EEFCFD"/></svg><img id="art" src="/images/emmy-recital.png" alt=""><canvas id="snow"></canvas><header><div class="brand">emmyHQ</div><h1>holiday recital</h1><div class="when">wed dec 23, 3:30pm <span class="keepCase">PT</span><br><a href="https://twitch.tv/xhumming">twitch.tv/xhumming</a></div></header>${renderProgram(previewIndex)}`,
     css: PageCSS,
     includeSocketIO: true,
     js: PageJS,
