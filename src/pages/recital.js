@@ -183,7 +183,7 @@ function renderProgram() {
 }
 
 module.exports = function(request, response, server) {
-  console.log(`[${new Date().toISOString()}] /recital-lineup`);
+  console.log(`[${new Date().toISOString()}] /recital`);
 
   // start socket server
   socketServer.start(server);
