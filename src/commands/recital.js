@@ -16,9 +16,6 @@ function describe(performer) {
   if (performer.act) {
     parts.push(performer.act);
   }
-  if (performer.bio) {
-    parts.push(performer.bio);
-  }
   const links = performer.socials.map((social) => social.url).filter(Boolean);
   if (links.length) {
     parts.push(links.join(' '));
