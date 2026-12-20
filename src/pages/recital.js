@@ -70,7 +70,7 @@ const PageCSS = `
   }
   .brand {
     font-size: 20px;
-    font-weight: 600;
+    font-weight: 500;
   }
   /* emmyHQ and PT keep their capitals, as on the banner */
   .brand, .keepCase {
@@ -85,7 +85,7 @@ const PageCSS = `
   }
   .when {
     font-size: 18px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.5;
   }
   .when a {
@@ -302,7 +302,7 @@ const PageJS = `
     document.addEventListener('DOMContentLoaded', main);
   }
 `;
-const PageLink = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Salsa&family=Rubik:wght@400;600;700&display=swap" rel="stylesheet">';
+const PageLink = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Salsa&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">';
 
 // previewIndex: act to show as on now, for checking the design (see ?current= below)
 function renderProgram(previewIndex) {
