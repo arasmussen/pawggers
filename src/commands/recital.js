@@ -83,6 +83,32 @@ function lineup(context) {
   client.say(target, truncate(`recital lineup: ${names.join(' ')}`));
 }
 
+function upnext(context) {
+  const { client, target } = context;
+  if (!client || !target) return;
+
+  const performers = recital.getLineup();
+  if (!performers.length) {
+    client.say(target, `the lineup is empty`);
+    return;
+  }
+
+  // same rule as !nextact: after a cleared stage, count from the last act that performed
+  const onStageIndex = recital.getIndex();
+  const currentIndex = onStageIndex ?? recital.getLastIndex();
+  const nextIndex = currentIndex === null ? 0 : currentIndex + 1;
+
+  if (nextIndex >= performers.length) {
+    client.say(target, onStageIndex === null
+      ? `there are no more acts`
+      : `${performers[onStageIndex].name} is the last act!`);
+    return;
+  }
+
+  const next = performers[nextIndex];
+  client.say(target, truncate(`up next: ${next.act ? `${next.name} | ${next.act}` : next.name}`));
+}
+
 const nextact = modsOnly((context) => {
   const { client, target } = context;
   const performers = recital.getLineup();
@@ -152,4 +178,5 @@ module.exports = {
   performer,
   prevact,
   setact,
+  upnext,
 };

@@ -21,6 +21,7 @@ const Commands = {
   '!performer': recitalCommands.performer,
   '!currentact': recitalCommands.performer,
   '!lineup': recitalCommands.lineup,
+  '!upnext': recitalCommands.upnext,
   '!nextact': recitalCommands.nextact,
   '!prevact': recitalCommands.prevact,
   '!setact': recitalCommands.setact,
