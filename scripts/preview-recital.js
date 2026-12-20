@@ -10,6 +10,7 @@ const http = require('http');
 const { URL } = require('url');
 
 const recitalCommands = require('../src/commands/recital');
+const recitalLineupPage = require('../src/pages/recital-lineup');
 const recitalView = require('../src/endpoints/live-recital-view');
 const socket = require('../src/managers/socket');
 require('../src/managers/recital-manager');
@@ -108,6 +109,10 @@ const server = http.createServer((request, response) => {
   }
   if (url.pathname === '/api/live-recital-view') {
     recitalView(request, response, server);
+    return;
+  }
+  if (url.pathname === '/recital-lineup') {
+    recitalLineupPage(request, response, server);
     return;
   }
   if (url.pathname === '/cmd') {

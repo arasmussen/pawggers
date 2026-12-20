@@ -31,7 +31,7 @@ function normalizeSocial(social, performerName) {
 }
 
 // Read from disk every time so the lineup can be edited mid-show without a restart.
-function getLineup() {
+function readLineupFile() {
   let entries;
   try {
     entries = JSON.parse(fs.readFileSync(LineupFile, 'utf8'));
@@ -39,23 +39,45 @@ function getLineup() {
     console.log(`[recital] could not read lineup: ${error.message}`);
     return [];
   }
-  if (!Array.isArray(entries)) {
-    return [];
-  }
+  return Array.isArray(entries) ? entries : [];
+}
 
-  return entries
-    .filter((entry) => entry && (entry.name || entry.username))
-    .map((entry) => {
-      const name = String(entry.name || entry.username);
-      const socials = Array.isArray(entry.socials) ? entry.socials : [];
-      return {
-        name,
-        username: String(entry.username || ''),
-        act: String(entry.act || ''),
-        bio: String(entry.bio || ''),
-        socials: socials.map((social) => normalizeSocial(social, name)),
-      };
-    });
+function normalizeAct(entry) {
+  const name = String(entry.name || entry.username);
+  const socials = Array.isArray(entry.socials) ? entry.socials : [];
+  return {
+    name,
+    username: String(entry.username || ''),
+    act: String(entry.act || ''),
+    bio: String(entry.bio || ''),
+    socials: socials.map((social) => normalizeSocial(social, name)),
+  };
+}
+
+function isAct(entry) {
+  return Boolean(entry && !entry.intermission && (entry.name || entry.username));
+}
+
+// The acts, in order. This is what the commands and the overlay step through;
+// intermissions in the file are not acts, so they are left out.
+function getLineup() {
+  return readLineupFile().filter(isAct).map(normalizeAct);
+}
+
+// Everything in the file in order, intermissions included, for the program page.
+// Each act carries its index into getLineup() so the page can mark who is on now.
+function getProgram() {
+  let actIndex = 0;
+  const program = [];
+  readLineupFile().forEach((entry) => {
+    if (entry && entry.intermission) {
+      program.push({ intermission: true });
+    } else if (isAct(entry)) {
+      program.push({ ...normalizeAct(entry), index: actIndex });
+      actIndex += 1;
+    }
+  });
+  return program;
 }
 
 function validIndex(index) {
@@ -96,6 +118,7 @@ function generateRecitalData() {
   }
   return {
     active: true,
+    index: getIndex(),
     name: performer.name,
     bio: performer.bio,
     socials: performer.socials.map(({ platform, label }) => ({ platform, label })),
@@ -108,5 +131,6 @@ module.exports = {
   getIndex,
   getLastIndex,
   getLineup,
+  getProgram,
   setIndex,
 };

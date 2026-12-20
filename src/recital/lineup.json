@@ -1,30 +1,135 @@
 [
   {
-    "username": "mighty_soupcan",
-    "act": "",
-    "bio": "blah blah this is where your bio will show up. write it in the third person and keep it under 120 characters",
+    "name": "emmy",
+    "format": "live",
+    "act": "trick show",
+    "bio": "",
+    "socials": []
+  },
+  {
+    "name": "tvclub",
+    "format": "live",
+    "act": "trio song with razzy and will",
+    "bio": "",
+    "socials": []
+  },
+  {
+    "name": "yashpar",
+    "format": "pre-recorded",
+    "act": "violin",
+    "bio": "",
+    "socials": []
+  },
+  {
+    "name": "craftea0017",
+    "format": "dial in",
+    "act": "poetry and maybe some tarot",
+    "bio": "",
+    "socials": []
+  },
+  {
+    "name": "aing",
+    "format": "pre-recorded",
+    "act": "playing piano",
+    "bio": "",
     "socials": [
-      { "platform": "twitch", "handle": "mighty_soupcan" },
-      { "platform": "twitch", "handle": "fishy_mushroom" }
+      {"platform": "spotify", "label": "aing", "url": "https://open.spotify.com/artist/4GeQWZ8ZmjOTCihJIpoBcZ"},
+      {"platform": "instagram", "handle": "aingharanu"}
     ]
   },
   {
-    "username": "7kats",
-    "act": "",
-    "bio": "blah blah this is where your bio will show up. write it in the third person and keep it under 120 characters",
-    "socials": [
-      { "platform": "twitch", "handle": "7kats" },
-      { "platform": "instagram", "handle": "7kats_" },
-      { "platform": "youtube", "handle": "7katss" }
-    ]
+    "name": "will",
+    "format": "live",
+    "act": "solo song",
+    "bio": "",
+    "socials": []
   },
   {
-    "username": "aing",
-    "act": "",
-    "bio": "blah blah this is where your bio will show up. write it in the third person and keep it under 120 characters",
+    "name": "jay",
+    "format": "dial in",
+    "act": "juggling and standup, or maybe a pokemon card collection",
+    "bio": "",
+    "socials": []
+  },
+  {
+    "name": "stxphcore",
+    "format": "pre-recorded",
+    "act": "journal ecosystem",
+    "bio": "",
+    "socials": []
+  },
+  {
+    "name": "mighty",
+    "format": "dial in",
+    "act": "Rock Band style drum performance",
+    "bio": "",
     "socials": [
-      { "platform": "spotify", "label": "aing", "url": "https://open.spotify.com/artist/4GeQWZ8ZmjOTCihJIpoBcZ" },
-      { "platform": "instagram", "handle": "aingharanu" }
+      {"platform": "twitch", "handle": "mighty_soupcan"},
+      {"platform": "twitch", "handle": "fishy_mushroom"}
     ]
+  },
+  { "intermission": true },
+  {
+    "name": "kat",
+    "format": "pre-recorded",
+    "act": "singing or poetry",
+    "bio": "",
+    "socials": []
+  },
+  {
+    "name": "saltine",
+    "format": "dial in",
+    "act": "piano",
+    "bio": "",
+    "socials": []
+  },
+  {
+    "name": "flawer",
+    "format": "pre-recorded",
+    "act": "instrumental music",
+    "bio": "",
+    "socials": []
+  },
+  {
+    "name": "chai",
+    "format": "dial in",
+    "act": "engineering skills",
+    "bio": "",
+    "socials": []
+  },
+  {
+    "name": "RuggMatt",
+    "format": "pre-recorded",
+    "act": "recording of a choir performance (2 songs)",
+    "bio": "",
+    "socials": []
+  },
+  {
+    "name": "sarah",
+    "format": "live",
+    "act": "duet with razzy",
+    "bio": "",
+    "socials": []
+  },
+  {
+    "name": "sarah",
+    "format": "live",
+    "act": "holiday song",
+    "bio": "",
+    "socials": []
+  },
+  {
+    "name": "sarah",
+    "format": "live",
+    "act": "trio holiday song with razzy and will",
+    "bio": "",
+    "socials": []
+  },
+  {
+    "name": "sarah",
+    "format": "live",
+    "act": "closing song",
+    "bio": "",
+    "socials": []
   }
 ]
