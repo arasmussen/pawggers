@@ -40,53 +40,6 @@ const PageCSS = `
     transform: translateX(0);
   }
 
-  #ticker {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 84px;
-    overflow: hidden;
-    /* dark behind the text, fading to nothing below it instead of ending in a hard edge */
-    background: linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0.45) 0%,
-      rgba(0, 0, 0, 0.35) 35%,
-      rgba(0, 0, 0, 0.15) 70%,
-      rgba(0, 0, 0, 0) 100%
-    );
-    opacity: 0;
-    transform: translateY(-100%);
-    transition: opacity 0.4s ease, transform 0.4s ease;
-  }
-  #ticker.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  #tickerText {
-    position: absolute;
-    top: 0;
-    left: 0;
-    line-height: 56px;
-    font-weight: 400;
-    font-family: 'Red Hat Mono', monospace;
-    font-size: 22px;
-    opacity: 0.96;
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-    text-transform: lowercase;
-    will-change: transform;
-  }
-  .tickerCopy {
-    display: inline-block;
-  }
-  .tickerDot {
-    display: inline-block;
-    margin: 0 28px;
-    font-weight: 700;
-    opacity: 0.7;
-  }
-
   #pile {
     position: absolute;
     top: -40px;
@@ -168,9 +121,6 @@ const PageJS = `
   const Icons = ${JSON.stringify(Icons)};
   const SVGNamespace = 'http://www.w3.org/2000/svg';
   const TransitionMS = 400;
-  const TickerSpeed = 22; // pixels per second
-
-  let tickerAnimation = null;
 
   let shownKey = null;
   let swapTimeout = null;
@@ -305,53 +255,8 @@ const PageJS = `
     drawSnowPile(name.textContent);
   }
 
-  // Fill the bar with copies of the message separated by a dot, then slide the
-  // whole row left by exactly one copy and repeat, so the loop never has a gap.
-  function startTicker(message) {
-    const text = document.getElementById('tickerText');
-    if (tickerAnimation) {
-      tickerAnimation.cancel();
-      tickerAnimation = null;
-    }
-    text.replaceChildren();
-    if (!message) {
-      return;
-    }
-
-    function addCopy() {
-      const copy = document.createElement('span');
-      copy.className = 'tickerCopy';
-      copy.textContent = message;
-      const dot = document.createElement('span');
-      dot.className = 'tickerDot';
-      dot.textContent = '\u00b7';
-      copy.appendChild(dot);
-      text.appendChild(copy);
-      return copy;
-    }
-
-    const copyWidth = addCopy().getBoundingClientRect().width;
-    if (!copyWidth) {
-      return;
-    }
-    const copies = Math.ceil(window.innerWidth / copyWidth) + 1;
-    for (let i = 1; i < copies; i++) {
-      addCopy();
-    }
-
-    tickerAnimation = text.animate([
-      { transform: 'translateX(0)' },
-      { transform: 'translateX(-' + copyWidth + 'px)' },
-    ], {
-      duration: copyWidth / TickerSpeed * 1000,
-      easing: 'linear',
-      iterations: Infinity,
-    });
-  }
-
   function updateCard(data) {
     const card = document.getElementById('card');
-    const ticker = document.getElementById('ticker');
     const key = data && data.active ? JSON.stringify(data) : null;
     if (key === shownKey) {
       return;
@@ -361,7 +266,6 @@ const PageJS = `
 
     clearTimeout(swapTimeout);
     card.classList.remove('visible');
-    ticker.classList.remove('visible');
     if (!key) {
       return;
     }
@@ -370,15 +274,6 @@ const PageJS = `
     swapTimeout = setTimeout(() => {
       fillCard(data);
       card.classList.add('visible');
-      startTicker(data.message || '');
-      // The message font downloads on first use and changes the text's width, so set the
-      // loop up again once it arrives (otherwise the loop would jump at the seam).
-      document.fonts.load("400 22px 'Red Hat Mono'").then(() => {
-        if (shownKey === key) {
-          startTicker(data.message || '');
-        }
-      }, () => {});
-      ticker.classList.toggle('visible', Boolean(data.message));
     }, wasShowing ? TransitionMS : 0);
   }
 
@@ -489,7 +384,7 @@ const PageJS = `
     document.addEventListener('DOMContentLoaded', main);
   }
 `;
-const PageLink = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400&family=Rubik:wght@400;600;700&display=swap" rel="stylesheet">';
+const PageLink = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&display=swap" rel="stylesheet">';
 
 module.exports = function(request, response, server) {
   console.log(`[${new Date().toISOString()}] /api/live-recital-view`);
@@ -500,7 +395,7 @@ module.exports = function(request, response, server) {
   // respond
   response.writeHead(200, { 'Content-Type': 'text/html' });
   response.end(renderHTML({
-    body: '<canvas id="snow"></canvas><div id="ticker"><div id="tickerText"></div></div><div id="card"><svg id="pile" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pileFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEFCFD"/><stop offset="0.8" stop-color="#EEFCFD"/><stop offset="0.9" stop-color="#b7c7da"/><stop offset="1" stop-color="#b7c7da"/></linearGradient></defs><path id="pilePath" fill="url(#pileFill)"/></svg><div id="name"></div><div id="bio"></div><div id="socials"></div></div>',
+    body: '<canvas id="snow"></canvas><div id="card"><svg id="pile" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pileFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEFCFD"/><stop offset="0.8" stop-color="#EEFCFD"/><stop offset="0.9" stop-color="#b7c7da"/><stop offset="1" stop-color="#b7c7da"/></linearGradient></defs><path id="pilePath" fill="url(#pileFill)"/></svg><div id="name"></div><div id="bio"></div><div id="socials"></div></div>',
     css: PageCSS,
     includeSocketIO: true,
     js: PageJS,

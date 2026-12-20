@@ -3,7 +3,6 @@
     "username": "mighty_soupcan",
     "act": "",
     "bio": "blah blah this is where your bio will show up. write it in the third person and keep it under 120 characters",
-    "message": "this is where your message to viewers will show up",
     "socials": [
       { "platform": "twitch", "handle": "mighty_soupcan" },
       { "platform": "twitch", "handle": "fishy_mushroom" }
@@ -13,7 +12,6 @@
     "username": "7kats",
     "act": "",
     "bio": "blah blah this is where your bio will show up. write it in the third person and keep it under 120 characters",
-    "message": "this is where your message to viewers will show up",
     "socials": [
       { "platform": "twitch", "handle": "7kats" },
       { "platform": "instagram", "handle": "7kats_" },
@@ -24,7 +22,6 @@
     "username": "aing",
     "act": "",
     "bio": "blah blah this is where your bio will show up. write it in the third person and keep it under 120 characters",
-    "message": "this is where your message to viewers will show up",
     "socials": [
       { "platform": "spotify", "label": "aing", "url": "https://open.spotify.com/artist/4GeQWZ8ZmjOTCihJIpoBcZ" },
       { "platform": "instagram", "handle": "aingharanu" }

@@ -53,8 +53,6 @@ function getLineup() {
         username: String(entry.username || ''),
         act: String(entry.act || ''),
         bio: String(entry.bio || ''),
-        // scrolls across the top of the overlay while they perform
-        message: String(entry.message || '').trim(),
         socials: socials.map((social) => normalizeSocial(social, name)),
       };
     });
@@ -89,7 +87,6 @@ function generateRecitalData() {
     active: true,
     name: performer.name,
     bio: performer.bio,
-    message: performer.message,
     socials: performer.socials.map(({ platform, label }) => ({ platform, label })),
   };
 }
