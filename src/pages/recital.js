@@ -29,7 +29,7 @@ const PageCSS = `
     aspect-ratio: 7 / 2;
     overflow: visible;
     filter: blur(10px);
-    opacity: 0.8;
+    opacity: 0.5;
     pointer-events: none;
   }
 
