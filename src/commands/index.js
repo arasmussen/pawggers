@@ -29,6 +29,7 @@ module.exports = {
 
   // recital
   '!performer': require('./recital').performer,
+  '!currentact': require('./recital').performer,
   '!lineup': require('./recital').lineup,
   '!nextact': require('./recital').nextact,
   '!prevact': require('./recital').prevact,

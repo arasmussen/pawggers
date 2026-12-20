@@ -19,6 +19,7 @@ const ModID = '679555136';
 
 const Commands = {
   '!performer': recitalCommands.performer,
+  '!currentact': recitalCommands.performer,
   '!lineup': recitalCommands.lineup,
   '!nextact': recitalCommands.nextact,
   '!prevact': recitalCommands.prevact,
