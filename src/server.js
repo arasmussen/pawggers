@@ -14,6 +14,7 @@ const Endpoints = {
   '/emmyfest': require('./pages/emmyfest'),
   '/dashboard': require('./pages/emmyhq-dashboard'),
   '/recital': require('./pages/recital'),
+  '/images/emmy-recital.png': require('./util/serveImage')('emmy-recital-web.png'),
   '/wall-of-fame': require('./pages/wall-of-fame'),
   '/api/channel-gift-sub': require('./endpoints/channel-gift-sub'),
   '/api/channel-new-sub': require('./endpoints/channel-new-sub'),

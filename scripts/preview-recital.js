@@ -11,6 +11,7 @@ const { URL } = require('url');
 
 const recitalCommands = require('../src/commands/recital');
 const recitalLineupPage = require('../src/pages/recital');
+const recitalImage = require('../src/util/serveImage')('emmy-recital-web.png');
 const recitalView = require('../src/endpoints/live-recital-view');
 const socket = require('../src/managers/socket');
 require('../src/managers/recital-manager');
@@ -109,6 +110,10 @@ const server = http.createServer((request, response) => {
   }
   if (url.pathname === '/api/live-recital-view') {
     recitalView(request, response, server);
+    return;
+  }
+  if (url.pathname === '/images/emmy-recital.png') {
+    recitalImage(request, response);
     return;
   }
   if (url.pathname === '/recital') {

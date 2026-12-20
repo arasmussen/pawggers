@@ -14,10 +14,22 @@ const PageCSS = `
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 56px 20px 80px 20px;
+    padding: 56px 20px 200px 20px;
     font-family: 'Rubik', sans-serif;
     color: #2c6a72;
     text-transform: lowercase;
+  }
+
+  /* emmy sledding down the hill, pinned to the bottom right corner in front of the program */
+  #art {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    /* sized so emmy sits in the empty space to the right of the program */
+    width: clamp(380px, 46vw, 780px);
+    max-width: none;
+    z-index: 2; /* the program scrolls underneath it */
+    pointer-events: none;
   }
 
   #snow {
@@ -82,6 +94,7 @@ const PageCSS = `
     margin: 0 0 8px 0;
     padding: 14px 18px;
     background: rgba(238, 252, 253, 0.78);
+    box-shadow: 0 2px 10px rgba(60, 140, 150, 0.14);
     border: 2px solid transparent;
     border-radius: 14px;
     transition: background 0.3s ease, border-color 0.3s ease;
@@ -156,6 +169,12 @@ const PageCSS = `
     color: #fff;
   }
 
+  /* narrow screens: keep the art small so it covers less of the program */
+  @media (max-width: 900px) {
+    #art {
+      width: 340px;
+    }
+  }
   @media (max-width: 480px) {
     h1 {
       font-size: 40px;
@@ -299,7 +318,7 @@ module.exports = function(request, response, server) {
   // respond
   response.writeHead(200, { 'Content-Type': 'text/html' });
   response.end(renderHTML({
-    body: `<canvas id="snow"></canvas><header><div class="brand">emmyHQ</div><h1>holiday recital</h1><div class="when">wed dec 23, 3:30pm <span class="keepCase">PT</span><br><a href="https://twitch.tv/xhumming">twitch.tv/xhumming</a></div></header>${renderProgram()}`,
+    body: `<img id="art" src="/images/emmy-recital.png" alt=""><canvas id="snow"></canvas><header><div class="brand">emmyHQ</div><h1>holiday recital</h1><div class="when">wed dec 23, 3:30pm <span class="keepCase">PT</span><br><a href="https://twitch.tv/xhumming">twitch.tv/xhumming</a></div></header>${renderProgram()}`,
     css: PageCSS,
     includeSocketIO: true,
     js: PageJS,
