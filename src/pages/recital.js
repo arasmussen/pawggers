@@ -25,8 +25,9 @@ const PageCSS = `
     position: fixed;
     right: 0;
     bottom: 0;
-    /* sized so emmy sits in the empty space to the right of the program */
-    width: clamp(380px, 46vw, 780px);
+    width: clamp(520px, 62vw, 1150px);
+    /* pushed down so the empty snow under the sled runs off the bottom of the screen */
+    transform: translateY(30%);
     max-width: none;
     z-index: 2; /* the program scrolls underneath it */
     pointer-events: none;
@@ -101,8 +102,8 @@ const PageCSS = `
   }
   .number {
     flex-shrink: 0;
-    width: 22px;
-    font-size: 14px;
+    width: 26px;
+    font-size: 19px;
     font-weight: 600;
     text-align: right;
     color: #fd854e;
@@ -172,7 +173,7 @@ const PageCSS = `
   /* narrow screens: keep the art small so it covers less of the program */
   @media (max-width: 900px) {
     #art {
-      width: 340px;
+      width: 480px;
     }
   }
   @media (max-width: 480px) {
