@@ -82,11 +82,6 @@ const PageCSS = `
     letter-spacing: 0.01em;
     opacity: 0.85;
     overflow-wrap: anywhere;
-    /* never taller than three lines; anything longer is cut off with an ellipsis */
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    overflow: hidden;
   }
   #bio:empty {
     display: none;
