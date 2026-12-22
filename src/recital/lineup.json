@@ -4,7 +4,9 @@
     "format": "live",
     "act": "tricks and treats",
     "bio": "best doggo in the whole world. adopted at 2 years old, sarah's mom said she wouldn't be able to teach an old dog new tricks. emmy proved her wrong!!",
-    "socials": []
+    "socials": [
+      {"platform": "instagram", "handle": "coolgirlemmy"}
+    ]
   },
   {
     "name": "will & sarah",
@@ -18,7 +20,9 @@
     "format": "pre-recorded",
     "act": "home renovation diy",
     "bio": "data person, educator and diy enthusiast",
-    "socials": []
+    "socials": [
+      {"platform": "twitch", "handle": "matty_twoshoes"}
+    ]
   },
   {
     "name": "craftea0017",
@@ -32,7 +36,9 @@
     "format": "dial in",
     "act": "pokemon cards, standup, juggling",
     "bio": "Canadian chatter jayshoon likes one piece and misses Emmy dog",
-    "socials": []
+    "socials": [
+      {"platform": "pokemonsleep", "label": "pokemon sleep 5320-1990-9062", "url": "pokemon sleep friend code 5320-1990-9062"}
+    ]
   },
   {
     "name": "Hybeard",
@@ -49,7 +55,10 @@
     "format": "live",
     "act": "singing & guitar",
     "bio": "Will loves art of all sorts, singing along to everything, and dancing on his rollerblades. He never misses a chance to drive with the windows down.",
-    "socials": []
+    "socials": [
+      {"platform": "twitch", "handle": "doubleplus_will"},
+      {"platform": "link", "label": "hellofromthecloudfactory.com", "url": "https://www.hellofromthecloudfactory.com"}
+    ]
   },
   {
     "name": "yashpar",
@@ -73,7 +82,10 @@
     "format": "pre-recorded",
     "act": "2027 journal lineup",
     "bio": "Steph's 2027 journal line up, along with a mini flip through.",
-    "socials": []
+    "socials": [
+      {"platform": "instagram", "handle": "stxphscore"},
+      {"platform": "twitch", "handle": "stxphcore"}
+    ]
   },
   { "intermission": true },
   {
@@ -81,21 +93,31 @@
     "format": "pre-recorded",
     "act": "singing",
     "bio": "kat is a poet, freelancer, & streamer from the east coast. u can find her coworking every mon/thurs @ 10:30est or cozy gaming between!",
-    "socials": []
+    "socials": [
+      {"platform": "twitch", "handle": "7kats"},
+      {"platform": "instagram", "handle": "7kats_"},
+      {"platform": "substack", "label": "easingintochaos", "url": "https://easingintochaos.substack.com"},
+      {"platform": "youtube", "handle": "7katss"}
+    ]
   },
   {
     "name": "saltedsaltine",
     "format": "dial in",
     "act": "piano",
     "bio": "I do things that aren't dancing and djing and climbing and crashing out about AI!",
-    "socials": []
+    "socials": [
+      {"platform": "twitch", "handle": "saltedsaltine"},
+      {"platform": "instagram", "handle": "anotherwilson.arts"}
+    ]
   },
   {
     "name": "sunfflawer",
     "format": "pre-recorded",
     "act": "instrumental loop",
     "bio": "flawer brings comfy vibes and good music to your early mornings, tuesday to friday @ 6:30 est",
-    "socials": []
+    "socials": [
+      {"platform": "twitch", "handle": "sunfflawer"}
+    ]
   },
   {
     "name": "haichaiii",
@@ -115,15 +137,19 @@
     "name": "sarah",
     "format": "live",
     "act": "singing & guitar",
-    "bio": "entrepraneur, mother of emmy. pls subscribe to looseleaf letters",
-    "socials": []
+    "bio": "entrepreneur, mother of emmy. pls subscribe to looseleaf letters",
+    "socials": [
+      {"platform": "instagram", "handle": "thenookends"}
+    ]
   },
   {
     "name": "will & sarah",
     "format": "live",
     "act": "singing & guitar",
     "bio": "fast friends who bonded over indie folky music. working on them harmonies.",
-    "socials": []
+    "socials": [
+      {"platform": "twitch", "handle": "doubleplus_will"}
+    ]
   },
   {
     "name": "will & sarah",
