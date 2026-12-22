@@ -82,6 +82,7 @@ const PageCSS = `
     letter-spacing: 0.01em;
     opacity: 0.85;
     overflow-wrap: anywhere;
+    text-wrap: pretty;
   }
   #bio:empty {
     display: none;
