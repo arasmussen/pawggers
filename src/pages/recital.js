@@ -348,7 +348,7 @@ module.exports = function(request, response, server) {
   // respond
   response.writeHead(200, { 'Content-Type': 'text/html' });
   response.end(renderHTML({
-    body: `<svg id="mound" viewBox="0 0 1000 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 40 C 200 45 380 150 560 262 C 700 348 850 388 1000 394 L 1000 400 L 0 400 Z" fill="#EEFCFD"/></svg><img id="art" src="/images/emmy-recital.png" alt=""><canvas id="snow"></canvas><header><div class="brand">emmyHQ</div><h1>holiday recital</h1><div class="when">wed dec 23, 3:30pm <span class="keepCase">PT</span><br><a href="https://twitch.tv/xhumming">twitch.tv/xhumming</a></div></header>${renderProgram(previewIndex)}`,
+    body: `<svg id="mound" viewBox="0 0 1000 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 40 C 200 45 380 150 560 262 C 700 348 850 388 1000 394 L 1000 400 L 0 400 Z" fill="#EEFCFD"/></svg><img id="art" src="/images/emmy-recital.png" alt=""><canvas id="snow"></canvas><header><div class="brand">emmyHQ</div><h1>holiday recital</h1><div class="when">wed dec 23, 3:30pm <span class="keepCase">PT</span><br><a href="https://twitch.tv/xhumming" target="_blank" rel="noopener">twitch.tv/xhumming</a></div></header>${renderProgram(previewIndex)}`,
     css: PageCSS,
     includeSocketIO: true,
     js: PageJS,
