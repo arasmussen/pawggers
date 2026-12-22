@@ -2,14 +2,49 @@
   {
     "name": "emmy",
     "format": "live",
-    "act": "trick show",
+    "act": "tricks and treats",
     "bio": "",
     "socials": []
   },
   {
-    "name": "tvclub",
+    "name": "will & sarah",
     "format": "live",
-    "act": "trio song with razzy and will",
+    "act": "singing & guitar",
+    "bio": "",
+    "socials": []
+  },
+  {
+    "name": "mattytwoshoes",
+    "format": "pre-recorded",
+    "act": "home renovation diy",
+    "bio": "",
+    "socials": []
+  },
+  {
+    "name": "craftea0017",
+    "format": "dial in",
+    "act": "poetry & tarot",
+    "bio": "",
+    "socials": []
+  },
+  {
+    "name": "jayshoon",
+    "format": "dial in",
+    "act": "pokemon cards, standup, juggling",
+    "bio": "",
+    "socials": []
+  },
+  {
+    "name": "Hybeard",
+    "format": "pre-recorded",
+    "act": "piano",
+    "bio": "",
+    "socials": []
+  },
+  {
+    "name": "will",
+    "format": "live",
+    "act": "singing & guitar",
     "bio": "",
     "socials": []
   },
@@ -21,35 +56,14 @@
     "socials": []
   },
   {
-    "name": "craftea0017",
+    "name": "mighty",
     "format": "dial in",
-    "act": "poetry and maybe some tarot",
-    "bio": "",
-    "socials": []
-  },
-  {
-    "name": "aing",
-    "format": "pre-recorded",
-    "act": "playing piano",
+    "act": "drums",
     "bio": "",
     "socials": [
-      {"platform": "spotify", "label": "aing", "url": "https://open.spotify.com/artist/4GeQWZ8ZmjOTCihJIpoBcZ"},
-      {"platform": "instagram", "handle": "aingharanu"}
+      {"platform": "twitch", "handle": "mighty_soupcan"},
+      {"platform": "twitch", "handle": "fishy_mushroom"}
     ]
-  },
-  {
-    "name": "will",
-    "format": "live",
-    "act": "solo song",
-    "bio": "",
-    "socials": []
-  },
-  {
-    "name": "jay",
-    "format": "dial in",
-    "act": "juggling and standup, or maybe a pokemon card collection",
-    "bio": "",
-    "socials": []
   },
   {
     "name": "stxphcore",
@@ -58,77 +72,60 @@
     "bio": "",
     "socials": []
   },
-  {
-    "name": "mighty",
-    "format": "dial in",
-    "act": "Rock Band style drum performance",
-    "bio": "",
-    "socials": [
-      {"platform": "twitch", "handle": "mighty_soupcan"},
-      {"platform": "twitch", "handle": "fishy_mushroom"}
-    ]
-  },
   { "intermission": true },
   {
     "name": "kat",
     "format": "pre-recorded",
-    "act": "singing or poetry",
+    "act": "singing",
     "bio": "",
     "socials": []
   },
   {
-    "name": "saltine",
+    "name": "saltedsaltine",
     "format": "dial in",
     "act": "piano",
     "bio": "",
     "socials": []
   },
   {
-    "name": "flawer",
+    "name": "sunfflawer",
     "format": "pre-recorded",
-    "act": "instrumental music",
+    "act": "",
     "bio": "",
     "socials": []
   },
   {
-    "name": "chai",
+    "name": "haichaiii",
     "format": "dial in",
-    "act": "engineering skills",
+    "act": "engineering demonstration",
     "bio": "",
     "socials": []
   },
   {
     "name": "RuggMatt",
     "format": "pre-recorded",
-    "act": "recording of a choir performance (2 songs)",
+    "act": "choir performance",
     "bio": "",
     "socials": []
   },
   {
     "name": "sarah",
     "format": "live",
-    "act": "duet with razzy",
+    "act": "singing & guitar",
     "bio": "",
     "socials": []
   },
   {
     "name": "sarah",
     "format": "live",
-    "act": "holiday song",
+    "act": "singing & guitar",
     "bio": "",
     "socials": []
   },
   {
     "name": "sarah",
     "format": "live",
-    "act": "trio holiday song with razzy and will",
-    "bio": "",
-    "socials": []
-  },
-  {
-    "name": "sarah",
-    "format": "live",
-    "act": "closing song",
+    "act": "thank you for joining us for the first emmyHQ recital!",
     "bio": "",
     "socials": []
   }

@@ -304,6 +304,11 @@ const PageJS = `
 `;
 const PageLink = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Salsa&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">';
 
+// The page lowercases all its text; "emmyHQ" keeps its capitals wherever it appears.
+function keepBrandCase(html) {
+  return html.replace(/emmyHQ/g, '<span class="keepCase">emmyHQ</span>');
+}
+
 // previewIndex: act to show as on now, for checking the design (see ?current= below)
 function renderProgram(previewIndex) {
   const program = recital.getProgram();
@@ -317,7 +322,7 @@ function renderProgram(previewIndex) {
       return '<li class="intermission">intermission</li>';
     }
 
-    const description = entry.act ? `<div class="description">${escapeHTML(entry.act)}</div>` : '';
+    const description = entry.act ? `<div class="description">${keepBrandCase(escapeHTML(entry.act))}</div>` : '';
     const current = entry.index === currentIndex ? ' current' : '';
     return `<li class="act${current}" data-index="${entry.index}">
       <div class="number">${entry.index + 1}</div>
