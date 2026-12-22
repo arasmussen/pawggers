@@ -40,6 +40,22 @@ const PageCSS = `
     transform: translateX(0);
   }
 
+  /* dark strip across the top that fades to nothing, as a backdrop for chat shown there */
+  #topFade {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 84px;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.45) 0%,
+      rgba(0, 0, 0, 0.35) 35%,
+      rgba(0, 0, 0, 0.15) 70%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+
   #pile {
     position: absolute;
     top: -40px;
@@ -395,7 +411,7 @@ module.exports = function(request, response, server) {
   // respond
   response.writeHead(200, { 'Content-Type': 'text/html' });
   response.end(renderHTML({
-    body: '<canvas id="snow"></canvas><div id="card"><svg id="pile" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pileFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEFCFD"/><stop offset="0.8" stop-color="#EEFCFD"/><stop offset="0.9" stop-color="#b7c7da"/><stop offset="1" stop-color="#b7c7da"/></linearGradient></defs><path id="pilePath" fill="url(#pileFill)"/></svg><div id="name"></div><div id="bio"></div><div id="socials"></div></div>',
+    body: '<canvas id="snow"></canvas><div id="topFade"></div><div id="card"><svg id="pile" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pileFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEFCFD"/><stop offset="0.8" stop-color="#EEFCFD"/><stop offset="0.9" stop-color="#b7c7da"/><stop offset="1" stop-color="#b7c7da"/></linearGradient></defs><path id="pilePath" fill="url(#pileFill)"/></svg><div id="name"></div><div id="bio"></div><div id="socials"></div></div>',
     css: PageCSS,
     includeSocketIO: true,
     js: PageJS,
