@@ -39,7 +39,10 @@
     "format": "pre-recorded",
     "act": "piano",
     "bio": "a.k.a Aing composes and plays cosy piano songs and does not know what else to say. Maybe returning to streaming in 2027 *insert sideeye emote here*",
-    "socials": []
+    "socials": [
+      {"platform": "spotify", "label": "aing", "url": "https://open.spotify.com/artist/4GeQWZ8ZmjOTCihJIpoBcZ"},
+      {"platform": "instagram", "handle": "aingharanu"}
+    ]
   },
   {
     "name": "will",
