@@ -140,7 +140,8 @@
     "bio": "entrepreneur, mother of emmy. constantly doing too much and can't just chill. pls subscribe to the looseleaf letters mail club.",
     "socials": [
       {"platform": "instagram", "handle": "thenookends"},
-      {"platform": "youtube", "handle": "thenookends"}
+      {"platform": "youtube", "handle": "thenookends"},
+      {"platform": "link", "label": "nookends.com", "url": "https://nookends.com"}
     ]
   },
   {
