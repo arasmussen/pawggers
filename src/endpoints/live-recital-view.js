@@ -113,7 +113,10 @@ const PageCSS = `
     fill: currentColor;
   }
   .social span {
-    overflow-wrap: anywhere;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
   }
 `;
 
@@ -257,11 +260,6 @@ const PageJS = `
   // Sizes the parts that depend on how wide the text turned out.
   function fitCard() {
     // long names shrink to stay on one line instead of wrapping
-    const card = document.getElementById('card');
-    const bio = document.getElementById('bio');
-    card.style.width = '';
-    bio.style.paddingRight = '';
-
     const name = document.getElementById('name');
     let nameSize = 44;
     name.style.fontSize = nameSize + 'px';
@@ -270,42 +268,18 @@ const PageJS = `
       name.style.fontSize = nameSize + 'px';
     }
 
-    fixBioOrphan(card, bio);
+    // socials stay on one line too, shrinking if they'd run past the box
+    document.querySelectorAll('.social span').forEach((label) => {
+      let labelSize = 22;
+      label.style.fontSize = labelSize + 'px';
+      while (label.scrollWidth > label.clientWidth && labelSize > 14) {
+        labelSize -= 1;
+        label.style.fontSize = labelSize + 'px';
+      }
+    });
 
     // after the text is sized, so the pile matches the box's final width
     drawSnowPile(name.textContent);
-  }
-
-  // If the bio's last line is only a word or two, narrow the text until the lines even out.
-  // (text-wrap: pretty does this natively, but not in every browser or for every orphan.)
-  function fixBioOrphan(card, bio) {
-    const text = bio.firstChild;
-    if (!text) {
-      return;
-    }
-    const range = document.createRange();
-    range.selectNodeContents(text);
-    const lines = range.getClientRects();
-    const bioWidth = bio.clientWidth;
-    if (lines.length < 2 || lines[lines.length - 1].width > bioWidth * 0.35) {
-      return;
-    }
-
-    // hold the box at its current width so narrowing the text can't resize it
-    card.style.width = getComputedStyle(card).width;
-    const height = bio.offsetHeight;
-    let low = 0;
-    let high = Math.floor(bioWidth / 2);
-    while (low < high) {
-      const middle = Math.ceil((low + high) / 2);
-      bio.style.paddingRight = middle + 'px';
-      if (bio.offsetHeight > height) {
-        high = middle - 1;
-      } else {
-        low = middle;
-      }
-    }
-    bio.style.paddingRight = low + 'px';
   }
 
   function updateCard(data) {
