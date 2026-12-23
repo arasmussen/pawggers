@@ -28,6 +28,7 @@ const Commands = {
   '!prevact': recitalCommands.prevact,
   '!setact': recitalCommands.setact,
   '!clearact': recitalCommands.clearact,
+  '!resetrecital': recitalCommands.resetrecital,
 };
 
 const PreviewPage = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Recital preview</title>

@@ -171,12 +171,21 @@ const clearact = modsOnly((context) => {
   goTo(context, null);
 });
 
+// before the show (or after a rehearsal): clear the stage and start over from act 1
+const resetrecital = modsOnly((context) => {
+  const { client, target } = context;
+  recital.reset();
+  updateOverlay();
+  client.say(target, `the recital is reset, !nextact starts with act 1`);
+});
+
 module.exports = {
   clearact,
   lineup,
   nextact,
   performer,
   prevact,
+  resetrecital,
   setact,
   upnext,
 };

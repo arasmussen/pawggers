@@ -105,6 +105,12 @@ function setIndex(index) {
   database.set(TableKey, { index, lastIndex });
 }
 
+// Back to the start of the show: nobody on stage and no act remembered,
+// so !nextact brings on act 1.
+function reset() {
+  database.set(TableKey, { index: null, lastIndex: null });
+}
+
 function getCurrent() {
   const index = getIndex();
   return index === null ? null : getLineup()[index];
@@ -132,5 +138,6 @@ module.exports = {
   getLastIndex,
   getLineup,
   getProgram,
+  reset,
   setIndex,
 };

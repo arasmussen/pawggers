@@ -36,6 +36,7 @@ module.exports = {
   '!prevact': require('./recital').prevact,
   '!setact': require('./recital').setact,
   '!clearact': require('./recital').clearact,
+  '!resetrecital': require('./recital').resetrecital,
 
   // quotes
   '!t': require('./t'),
